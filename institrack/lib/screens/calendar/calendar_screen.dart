@@ -305,14 +305,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       border: Border.all(color: AppColors.divider),
                     ),
                     child: Row(
-                      children: const [
-                        Icon(
+                       children: [
+                        const Icon(
                           Icons.event_available_rounded,
                           color: AppColors.textSecondary,
                           size: 20,
                         ),
-                        SizedBox(width: 10),
-                        Text(
+                        const SizedBox(width: 10),
+                        const Text(
                           'No hay eventos para este día',
                           style: TextStyle(color: AppColors.textSecondary),
                         ),

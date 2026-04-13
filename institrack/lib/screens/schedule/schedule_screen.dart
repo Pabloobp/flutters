@@ -599,43 +599,48 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
 
   Widget _buildSubjectSettingRow(String subject, Color color, bool notify) {
     return StatefulBuilder(
-      builder: (context, setState) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Row(
-          children: [
-            Container(
-              width: 12,
-              height: 12,
-              decoration: BoxDecoration(
-                color: color,
-                shape: BoxShape.circle,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                subject,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 14,
+      builder: (context, setState) {
+        bool currentValue = notify;
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(
+            children: [
+              Container(
+                width: 12,
+                height: 12,
+                decoration: BoxDecoration(
+                  color: color,
+                  shape: BoxShape.circle,
                 ),
               ),
-            ),
-            Text(
-              'Notif.',
-              style: const TextStyle(
-                fontSize: 12,
-                color: AppColors.textSecondary,
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  subject,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Switch(
-              value: notify,
-              onChanged: (value) => setState(() {}),
-            ),
-          ],
-        ),
-      ),
+              Text(
+                'Notif.',
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Switch(
+                value: currentValue,
+                onChanged: (value) => setState(() {
+                  currentValue = value;
+                }),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
